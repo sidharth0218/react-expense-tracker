@@ -1,8 +1,36 @@
-import React from 'react'
+import {React,useState,useEffect,useRef} from 'react'
+import MovieList from './components/MovieList'
 
 function Home() {
+  const[movies,setMovies]=useState([]);
+  const[loading,setLoading]=useState(false);
+  const inputRef=useRef();
+   const fetchMovies=async(query)=>{
+    setLoading(true);
+      // const res= await fetch('https://www.omdbapi.com/?apikey=d3210cf5&s=${query}');
+      const res = await fetch(`https://www.omdbapi.com/?apikey=d3210cf5&s=${query}`);
+      const days= await res.json();
+        console.log(days);
+      setMovies(days.Search || []);
+       setLoading(false);  
+   }
+   useEffect(()=>{
+      fetchMovies("SpiderMan");
+   },[])
+   const  handleSubmit =(e)=>{
+      e.preventDefault();
+      const query=inputRef.current.value.trim();
+      fetchMovies(query);
+   }
   return (
-    <div>Home  </div>
+    <div className="home">
+		<form onSubmit={handleSubmit}>
+			<input  ref={inputRef} className="searchInput" placeholder="Search for a movie..."/>
+			<button type="submit">Search 🔎</button>
+		</form>
+    {loading ? <p>Loading...</p>: <MovieList movies={movies}/>}
+		
+	</div>
   )
 }
 

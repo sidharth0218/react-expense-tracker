@@ -19,8 +19,10 @@ import MultiForm from './MultiForm'
 import First from './First'
 import  WindowSizeTracker from './WindowSizeTracker'
 import  User from  './users'
-import {BrowserRouter, Routes,Route,Link,useParams} from 'react-router-dom'
+import {BrowserRouter as Router, Routes,Route,Link,useParams} from 'react-router-dom'
+import Navbar from './components/Navbar'
 import Home from  "./Home"
+import MovieDetails from './components/MovieDetails'
 // import About from "./About"
 import Contact from  "./Contact"
 
@@ -67,21 +69,34 @@ function App() {
 
   
   return (
-      <div className="app-container">
+      // <div className="app-container">
+      <>
 		<h1>💰 Expense Tracker</h1>
-    <ExpenseForm onAddExpense={addExpense}/>
+    <Router>
+      <Navbar/>
+      <Routes>
+        <Route path="/" element={<Home/>}></Route>
+        <Route path="/movie/:id" element={<MovieDetails/>}></Route> 
+      </Routes>
+    </Router>
+    
+	
+
+
+    {/* <ExpenseForm onAddExpense={addExpense}/> */}
 		{/* <form className="expense-form">
 			<input placeholder="Expense Title" type="text" />
 			<input placeholder="Amount ₹" type="number" />
 			<button type="submit">Add Expense</button>
 		</form> */}
-		<h3 className="total">Total Expense: ₹{totalExpense.toFixed(2)}</h3>
-    <ExpenseList onDeleteExpense={deleteExpense} expenses={expense}/>
+		{/* <h3 className="total">Total Expense: ₹{totalExpense.toFixed(2)}</h3> */}
+    {/* <ExpenseList onDeleteExpense={deleteExpense} expenses={expense}/> */}
 		{/* <div className="expense-list">
 			<div className="expense-item"><span>Internet Charges </span><span>₹500</span><button>❌</button></div>
 			<div className="expense-item"><span>Train Ticket</span><span>₹250</span><button>❌</button></div>
 		</div> */}
-	</div>
+	{/* // </div> */}
+  </>
   )
 }
 
